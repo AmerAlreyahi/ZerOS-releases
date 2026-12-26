@@ -7,8 +7,7 @@ Your files, photos, passwords and settings stay on your server. ZerOS has **no t
 analytics, no crash reports, no advertising and no account with us**. Nothing about you, your files
 or your apps is ever sent to the people who make ZerOS.
 
-The desktop's fonts, system icons and built-in wallpapers ship with ZerOS. In 1.1.9,
-opening Settings → About or pressing **Refresh profile** asks `api.github.com`
+The desktop's fonts, system icons and built-in wallpapers ship with ZerOS. Opening Settings → About or pressing **Refresh profile** asks `api.github.com`
 for the creator’s public profile; the photo loads from `avatars.githubusercontent.com`.
 These requests come from your browser, omit ZerOS credentials and the page referrer,
 and expose the usual network connection information to GitHub. The website link
@@ -32,6 +31,8 @@ and to reach you away from home. This is the complete list.
 | When you update ZerOS, and when you install it | GitHub and GitHub's container registry | Download the signed release |
 | When you install ZerOS, and when you turn on Remote Access | Docker's, NVIDIA's and Tailscale's own package repositories | Install those components from their makers, signed by them |
 | While Remote Access is on | Tailscale | Connect your devices and issue your `*.ts.net` certificate |
+| When you use your own domain, and every few weeks to renew | Cloudflare's API and Let's Encrypt | Keep one DNS record and one certificate for your apps' names. The names of single apps are not in either |
+| When a backup plan uses a bucket | The storage service you chose | Store your backups, encrypted on your server first |
 | When an alert fires, if you set up a channel | The email server, ntfy, Gotify or Telegram you chose | Send you the alert |
 
 The daily check can be turned off in **Settings → Maintenance**; you can then check by hand when you

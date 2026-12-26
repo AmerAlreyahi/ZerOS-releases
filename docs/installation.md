@@ -3,7 +3,7 @@
 > [Home](../README.md) · [Why ZerOS](why-zeros.md) · [Features](features.md) ·
 > [Why you can trust it](trust.md) · [Privacy](privacy.md) · [FAQ](faq.md)
 
-Install ZerOS on an existing Linux host, use the guided x86-64 UEFI installer ISO for a fresh
+Install ZerOS on an existing Linux host, use the x86-64 UEFI installer ISO for a fresh
 installation, or flash a ready-made disk image onto a Raspberry Pi or mini PC.
 
 ## Choose your installation path
@@ -11,7 +11,7 @@ installation, or flash a ready-made disk image onto a Raspberry Pi or mini PC.
 | Path | Hardware / OS | Disk and account setup |
 | --- | --- | --- |
 | `install.sh` on an existing host | x86-64 or ARM64 running a supported Linux distribution | Keeps the host OS and disk layout; installs services and dependencies; prints a setup token |
-| Guided x86-64 UEFI installer ISO | Intel/AMD 64-bit PC with UEFI and internet access | Boot USB, select a fresh target disk and confirm partitioning; claim the first account on the LAN |
+| x86-64 UEFI installer ISO | Intel/AMD 64-bit PC with UEFI | Start from USB, choose and confirm a disk; create the first account from the QR code on its screen |
 | x86-64 UEFI image | Intel/AMD 64-bit mini PC with UEFI | Writes a complete system onto the selected drive; claim the first account on the LAN |
 | Raspberry Pi ARM64 image | Raspberry Pi 4 or 5 | Writes a complete system onto the selected boot media; claim the first account on the LAN |
 
@@ -175,27 +175,28 @@ curl -fsSL https://github.com/AmerAlreyahi/ZerOS-releases/releases/latest/downlo
 
 Running the installer again on a working server changes nothing, so it's safe to repeat.
 
-## Guided x86-64 UEFI installer ISO
+## The x86-64 UEFI installer ISO
 
-Choose this for a fresh installation onto a PC's internal disk. Check the chosen release's assets
-for `zeros-<version>-x86-64-uefi.iso`; the published 1.1.9 release includes it. Download and
-[verify the ISO](#verify-downloads) before writing it to USB.
+Choose this for a fresh installation onto a PC's internal disk. [First start](first-start.md) goes
+through it with pictures.
 
-1. Back up the USB and target disk. Writing the USB erases it; the installation can erase the
-   selected target disk when you confirm partitioning.
-2. Write the ISO to USB with an image writer, safely eject it, and boot its UEFI entry on the
-   target PC. Use wired Ethernet and internet access for Debian and Docker packages.
-3. Choose **Install ZerOS**. Debian's installer asks for language, keyboard, network, hostname,
-   target disk and explicit partition/erase confirmation. Check the target disk carefully.
-4. When installation finishes, remove the USB and boot the installed disk. ZerOS first boot uses
-   the bundled signed release; open the server's IP address in a browser, or its chosen hostname's
-   `.local` address if it resolves.
-5. On a trusted LAN, create the first account within 30 minutes of boot, without a setup token.
-   That account is also the SSH login. No default password ships and root login is disabled.
+1. Back up the USB drive and the disk ZerOS is going to live on. Writing the USB drive erases it, and
+   the installation erases the disk you choose.
+2. Download `zeros-<version>-x86-64-uefi.iso`, [verify it](#verify-downloads), and write it to the USB
+   drive with an image writer.
+3. Start the computer from its UEFI entry. No network is needed.
+4. Choose the disk, tick the box that names it, and press **Erase and install**. ZerOS checks its own
+   signature before it writes, and reads everything back afterwards.
+5. Remove the USB drive and restart. The server's screen then shows a QR code; scan it with a phone on
+   the same network and create the first account. That account is also the terminal and SSH login. No
+   default password ships and root login is disabled.
+
+The old BIOS mode is not supported; the installer says so before it changes anything. Secure Boot may
+stay on, except on a server that needs NVIDIA's driver.
 
 For an existing Linux installation, use `install.sh`; for an existing ZerOS server, use Settings'
-update controls. The guided ISO installs a fresh system. A flashed `.img.xz` instead runs directly
-from the drive you wrote, as described below.
+update controls. The ISO installs a fresh system. A flashed `.img.xz` instead runs directly from the
+drive you wrote, as described below.
 
 ## Flash an image (Raspberry Pi 4/5, x86-64 mini PCs)
 
@@ -212,7 +213,7 @@ Available releases offer these two device-specific images:
   Raspberry Pi Imager (choose "Use custom"). Imager's settings for a user, an SSH key and Wi-Fi
   still apply.
 - `zeros-<version>-x86-64-uefi.img.xz`: for **x86-64 mini PCs with UEFI**. Write it to the machine's
-  disk or a USB stick with any image writer. It needs wired Ethernet, and Secure Boot turned off.
+  disk or a USB stick with any image writer. Connect a cable, or choose your Wi-Fi on the server's screen.
 
 ### Download and write the image
 
@@ -237,8 +238,8 @@ claim of complete hardware validation.
 
 ### Boot an x86-64 UEFI mini PC
 
-Connect the written USB or disk and wired Ethernet. In the machine's firmware settings, use
-**UEFI boot** and turn **Secure Boot off**. Open its boot menu (the key depends on the manufacturer)
+Connect the written USB or disk, and a network cable if you have one. In the machine's firmware settings, use
+**UEFI boot**. Secure Boot may stay on, except where NVIDIA's driver is needed. Open its boot menu (the key depends on the manufacturer)
 and select the UEFI entry for the written drive.
 
 **Yes, you can write the image to a USB and boot from it.** ZerOS then runs from that USB, which
@@ -294,6 +295,9 @@ sudo zeros update
 ```
 
 ## Checking ZerOS
+
+With a monitor on the server, [its own screen](server-screen.md) shows all of this and can repair it.
+[Commands](commands.md) explains every command.
 
 Run these on the server.
 

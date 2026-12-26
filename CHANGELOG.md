@@ -1,5 +1,44 @@
 # Changelog
 
+## [1.7.0] — 2026-12-26
+
+This version brings together everything built since 1.1.9. The versions between them were steps on the way and were not published. Updating keeps your apps, files, accounts and settings.
+
+### New
+
+- **An address for every app.** On the home network Immich is at `http://immich-zeros.local`, with nothing to set up. The address with a port keeps working beside it.
+- **Your own domain.** Remote Access takes a domain and a Cloudflare token, and every app gets a secure address such as `https://immich.example.com`, with nothing opened to the internet. ZerOS keeps one DNS record and one Let's Encrypt certificate up to date.
+- **Several people.** Settings → People adds someone and gives you a link to send them; they choose their own password. Everyone has their own Home, desktop, notifications and settings, and you choose which apps and drives each person may use.
+- **Two-factor sign-in.** Settings → Account can ask for a code from any authenticator app as well as the password, with recovery codes for a lost phone. The same page lists the devices your account is signed in on, and signs them out.
+- **A way back from a forgotten password.** A new server gives you one recovery code when you create your account; the sign-in screen's "Forgot your password?" sets a new password with it. Settings → Account makes a new code whenever you like. On a server you already have, make your first one there. An administrator can also send a new link, and `sudo zeros reset-password` works on the server itself.
+- **The server's own screen.** A monitor on the server shows ZerOS instead of a text login: a QR code that sets it up with nothing to type, the network and Wi-Fi, what needs your attention, live status, and updating, repairing or a new password for the day the browser does not open. It works with a mouse or a keyboard, and the terminal is one press away. It is on in ZerOS's own images; on any other server, `sudo zeros screen --on` shows it.
+- **A new installer.** Start the computer from the USB drive and ZerOS's own screens show the disks inside it by name, size and what is on them. Choose one, confirm it, and watch the progress. It needs no internet and asks nothing about languages, mirrors or partitions. The USB drive itself is no longer offered, and nothing is erased before you tick a box that names the disk.
+- **Changing installed apps.** View Compose YAML has an Edit button. ZerOS shows the changed lines, what they do and every risk, and applies them when you agree. If the app does not come up, its old file is put back by itself, and you can go back to the file from before the last change.
+- **Backups away from home.** A plan can store its copies in an S3 bucket, at Backblaze B2, Cloudflare R2, AWS or any service that speaks S3, encrypted on your server first. A new server can connect to the backup of one that is gone and restore from it.
+
+### Better
+
+- Failing backups raise an alert, by email, ntfy, Gotify or Telegram too. Settings → Alerts can switch the rule off.
+- Wi-Fi works on servers installed from the x86-64 image or the installer ISO.
+- The x86-64 image and the installer start with Secure Boot on. A server that needs NVIDIA's driver still has to turn it off.
+- Servers installed from an image or the ISO install Debian's security updates by themselves. They never restart on their own.
+- A Store update says so when it would replace changes you made to an app yourself.
+- Installed apps list faster.
+
+### Fixed
+
+- Backups can be restored on Debian 12 and Ubuntu 22.04. The backup program those systems ship is older than ZerOS expected, so backups were made there but restoring them failed. Backups made before this version are fine and can be restored now.
+- Updating an app to the Store's new version no longer fails with "port already in use" because of the port ZerOS itself serves the app at.
+- App logs can no longer fill the disk: each container keeps at most three 10 MB log files. On an updated server this applies after its next restart, to apps installed or updated from then on.
+- Installing system updates waits for another package operation to finish instead of failing.
+- Guessing passwords in parallel no longer gets more tries than guessing one at a time.
+- Updating an app to a new Store version is named in Activity instead of "Server job".
+
+### Changed
+
+- The setup token is now a short code, such as `K7QM-4XTR-9WHD`.
+- Accounts that are not administrators do not see the server's disks and storage page.
+
 ## [1.1.9] — 2026-10-15
 
 - App details show installed Compose YAML in a separate read-only viewer, with administrator permissions and audited access. Editing and redeployment remain separate future work.

@@ -6,7 +6,7 @@
 Your own personal server, with a real desktop you open in any browser.<br />
 Your photos, files, media and passwords on your hardware: private, backed up, and yours.
 
-**Latest version: [1.1.9](https://github.com/AmerAlreyahi/ZerOS-releases/releases/tag/v1.1.9)**
+**Latest version: [1.7.0](https://github.com/AmerAlreyahi/ZerOS-releases/releases/tag/v1.7.0)**
 </div>
 
 <p align="center">
@@ -60,8 +60,8 @@ This repository holds the ZerOS releases: the installer, the program and ready-t
 | Option | Use it for | What happens |
 | --- | --- | --- |
 | **Installer script (`install.sh`)** | An existing supported Linux host on x86-64 or ARM64 | Installs ZerOS and its dependencies on your current OS; finishes with a setup token |
-| **Guided x86-64 UEFI installer ISO** — `zeros-<version>-x86-64-uefi.iso` | A fresh installation on an Intel/AMD PC with UEFI | Boot the USB, choose the internal target disk and confirm partitioning; requires internet access |
-| **x86-64 UEFI image** — `zeros-<version>-x86-64-uefi.img.xz` | An Intel/AMD 64-bit mini PC with UEFI | Replaces the selected USB stick or disk with a complete bootable system; requires wired Ethernet and Secure Boot off |
+| **x86-64 UEFI installer ISO** — `zeros-<version>-x86-64-uefi.iso` | A fresh installation on an Intel/AMD PC with UEFI | Start from the USB drive, choose a disk on ZerOS's own screens and confirm; no internet needed |
+| **x86-64 UEFI image** — `zeros-<version>-x86-64-uefi.img.xz` | An Intel/AMD 64-bit mini PC with UEFI | Replaces the selected USB stick or disk with a complete bootable system; connect a cable, or choose Wi-Fi on the server's screen |
 | **Raspberry Pi ARM64 image** — `zeros-<version>-raspberry-pi-arm64.img.xz` | Raspberry Pi 4 or 5 | Replaces the selected SD card or boot media with a complete bootable system; use Raspberry Pi Imager's **Use custom** option |
 
 A `.img.xz` is a **compressed full disk image**, with the system's disk layout and boot files
@@ -69,7 +69,7 @@ already prepared. It is not an ISO installer: write it with an image writer, rat
 the file onto a drive. Booting a flashed USB runs ZerOS from that USB; it does not automatically
 install ZerOS onto the PC's internal disk. Flashing erases the selected drive.
 
-For installation onto an internal disk from USB, use the [guided ISO installer](docs/installation.md#guided-x86-64-uefi-installer-iso).
+For installation onto an internal disk from USB, follow [First start](docs/first-start.md), from the USB drive to your first app.
 
 Choose an image that is actually attached to the release: 1.1.0 and 1.1.1 have no flashable images.
 See the [installation guide](docs/installation.md) for architecture selection, download
@@ -88,8 +88,8 @@ curl -fsSL https://github.com/AmerAlreyahi/ZerOS-releases/releases/latest/downlo
 ```
 
 The installer checks that the download is genuine before it changes anything. When it finishes, it
-prints a **setup token**: open `http://<your-server>` in a browser and use the token to create your
-account.
+prints a QR code and a **setup token**: scan the code, or open `http://<your-server>` in a browser and
+type the token, to create your account.
 
 To see what it would change without changing anything:
 
@@ -184,8 +184,8 @@ previous version by itself.
 **Backups:** Settings → Backups copies your app data or any folder to another drive or folder, on a
 schedule, keeping as many versions as you choose.
 
-**Is it running?** The [installation guide](docs/installation.md#checking-zeros) lists the
-commands that show ZerOS's state, version and logs on the server.
+**Is it running?** A monitor on the server shows it on [the server's screen](docs/server-screen.md), with
+buttons to update and repair. [Commands](docs/commands.md) lists the same for the terminal.
 
 ## Built to be trusted
 
@@ -199,7 +199,7 @@ single bug can take over your machine.
 | **Review before install** | Privileged containers, host access, devices and system mounts are spelled out and need your explicit yes; mounting ZerOS's own folders is refused outright. |
 | **Confined files** | Every file operation stays inside your Home, your drives and app data, and cannot follow a link out. |
 | **Signed releases** | ZerOS installs and updates only from releases signed with its key, and rolls back if a new version does not come up. |
-| **Accounts done right** | A one-time setup token, Argon2id passwords, strict cookies, CSRF protection, slowed-down guessing and an audit log. |
+| **Accounts done right** | A one-time setup token, two-factor sign-in, Argon2id passwords, strict cookies, CSRF protection, slowed-down guessing and an audit log. |
 | **No open ports** | Remote access goes through Tailscale's encrypted network; nothing is exposed to the internet. |
 
 [Read how ZerOS protects you, and what it does not do yet →](docs/trust.md) · To report a security
@@ -213,6 +213,9 @@ problem, see [SECURITY.md](SECURITY.md).
 | [Features](docs/features.md) | Everything ZerOS can do, area by area |
 | [Why you can trust ZerOS](docs/trust.md) | Its security design, and its limits |
 | [Privacy](docs/privacy.md) | Every connection ZerOS makes, and what stays on your server |
+| [First start](docs/first-start.md) | From a USB drive to your first app, step by step |
+| [The server's screen](docs/server-screen.md) | Every button on the monitor of your server |
+| [Commands](docs/commands.md) | Every command, when you need it, and the button that does the same |
 | [Installing ZerOS](docs/installation.md) | Install, flash an image, check, repair and remove |
 | [FAQ](docs/faq.md) | Questions people ask |
 | [Changelog](CHANGELOG.md) | What changed in each version |

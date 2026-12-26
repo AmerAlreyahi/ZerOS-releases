@@ -5,6 +5,22 @@
 
 A tour of the current published ZerOS release, area by area.
 
+## New in 1.7.0
+
+[ZerOS 1.7.0](https://github.com/AmerAlreyahi/ZerOS-releases/releases/tag/v1.7.0) brings together
+everything built since 1.1.9:
+
+- Every app has its own address at home, such as `http://immich-zeros.local`, and a secure one on your
+  own domain if you have one.
+- Several people, each with their own files and only the apps and drives you share with them.
+- Two-factor sign-in, a list of signed-in devices, and a recovery code for a forgotten password.
+- [The server's own screen](server-screen.md), with a QR code for setup, network, status, update and repair.
+- [A new installer](first-start.md) with ZerOS's own screens, which needs no internet.
+- Installed apps can be changed, with a review first and a way back.
+- Backups to an S3 bucket away from home, and connecting a new server to them.
+
+The [changelog](../CHANGELOG.md) lists everything, with the fixes.
+
 ## New in 1.1.9
 
 [ZerOS 1.1.9](https://github.com/AmerAlreyahi/ZerOS-releases/releases/tag/v1.1.9) includes:

@@ -66,8 +66,8 @@ are plain Docker Compose projects.
 ## Remote access and security
 
 **How do I reach my server away from home?**
-Remote Access sets up Tailscale, a private encrypted network between your own devices. Nothing is
-opened on your router.
+Remote Access sets up Tailscale, a private encrypted network between your own devices. With a domain of
+your own, every app also gets a secure name on it. Nothing is opened on your router.
 
 **Can I put ZerOS on a server with a public IP address (a VPS)?**
 ZerOS is designed for a machine on your own network. On a machine with a public address, the
@@ -75,11 +75,17 @@ desktop and your apps would be reachable from the internet, on your network's pl
 it anyway, let a firewall allow only your tailnet.
 
 **Is there two-factor sign-in?**
-Not yet; it is planned. Use a strong password, and keep remote access on Tailscale.
+Yes, since 1.7.0: Settings → Account → Two-factor sign-in. Any authenticator app works, such as Google
+Authenticator, Aegis or 2FAS. Save the recovery codes it shows, for the day you lose your phone.
+
+**I forgot my password.**
+Press "Forgot your password?" on the sign-in page and use your recovery code. Without one, another
+administrator can send you a new link, or run `sudo zeros reset-password` on the server. Make a new
+recovery code at any time in Settings → Account.
 
 **Can several people have accounts?**
-Managing accounts from the desktop is planned. Today, the person who sets the server up is its
-administrator.
+Yes, since 1.7.0. Settings → People adds someone and gives you a link to send them. Everyone has their
+own files and settings, and you choose which apps and drives each person may use.
 
 **I found a security problem.**
 Please report it privately: see [SECURITY.md](../SECURITY.md).
@@ -89,6 +95,10 @@ Please report it privately: see [SECURITY.md](../SECURITY.md).
 **How do I update?**
 Settings → Maintenance, or `sudo zeros update` on the server. ZerOS only installs releases signed
 with its key, and rolls back on its own if a new version does not come up.
+
+**What can I do at the server itself?**
+Connect a monitor: [the server's screen](server-screen.md) sets it up, shows what is wrong, and updates or
+repairs ZerOS. [Commands](commands.md) lists the same for the terminal.
 
 **Something is not working.**
 [If something doesn't work](installation.md#if-something-doesnt-work) and

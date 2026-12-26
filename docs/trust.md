@@ -124,16 +124,14 @@ your server publicly through Tailscale Funnel.
 
 Trust also means saying what is not there yet:
 
-- **No two-factor sign-in yet.** It is planned; until then, use a strong password and keep remote
-  access on Tailscale.
 - **On your home network the desktop uses plain `http://`.** HTTPS is available on your tailnet,
   where certificates can be issued for your machine's name.
 - **Only an app's web port is behind ZerOS sign-in.** If an app publishes other ports (a game
   server, a database), ZerOS lists them as not protected, so you can see them.
 - **Apps keep the Linux capabilities their images need**, because most store images do not work
   without them; the review shows anything beyond the defaults.
-- **Backups go to drives and folders on the server**, not yet to the cloud, and do not yet include
-  ZerOS's own settings database.
+- **NVIDIA's driver is not signed for Secure Boot**, so a server that needs it has to turn Secure Boot
+  off.
 - **ZerOS's source code is not public.** Its design is documented here, its releases are signed, and
   security reports are welcome: see [SECURITY.md](../SECURITY.md).
 
